@@ -1,0 +1,19 @@
+avancé = tk.Menu(menu, tearoff=0)
+        avancé.add_command(label="Segmentation (K-means)", command=self.segmentation_kmeans)
+        avancé.add_command(label="Détection de contours (Canny)", command=self.contours_canny)
+        menu.add_cascade(label="Avancé", menu=avancé)
+
+
+
+    def segmentation_kmeans(self):
+        if self.img_loaded is None: return
+        try:
+            result = segment_kmeans(self.img_loaded, k=4)
+            self.show_images(self.img_loaded, result, "Segmentation K-means")
+        except Exception as e:
+            print("Error :",e)
+    def contours_canny(self):
+        if self.img_loaded is None: return
+        gray = cv.cvtColor(self.img_loaded, cv.COLOR_BGR2GRAY)
+        result = detect_edges(gray)
+        self.show_images(self.img_loaded, result, "Contours Canny")
